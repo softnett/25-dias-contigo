@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b2c">
+  <meta name="description" content="25 pequeñas sorpresas para ti.">
+  <title>25 días contigo ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#173b2c;--green2:#24543d;--red:#8e2632;--red2:#b83a43;--gold:#d8b66a;--cream:#fbf4e7;--ink:#2b2924;--muted:#776f62}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--ink);font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 10% 0%,#315c43 0,transparent 35%),radial-gradient(ellipse at 100% 20%,#742a32 0,transparent 32%),linear-gradient(145deg,#102b20,#173b2c 55%,#10291f);min-height:100vh}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#f3d993 1px,transparent 1px);background-size:28px 28px}
+    .wrap{width:min(980px,calc(100% - 28px));margin:auto;padding:28px 0 42px;position:relative}
+    header{text-align:center;color:var(--cream);padding:22px 10px 24px}
+    .eyebrow{letter-spacing:.25em;text-transform:uppercase;font-size:10px;color:var(--gold);font-weight:700}
+    h1{font-family:"Playfair Display",serif;font-size:clamp(38px,8vw,68px);line-height:1.04;margin:13px 0 10px;font-weight:600}
+    .subtitle{color:#eadfca;font-size:14px;line-height:1.6;margin:0 auto;max-width:480px}
+    .rule{height:1px;width:95px;background:var(--gold);margin:22px auto 0;opacity:.8}
+    .counter{margin:0 auto 18px;text-align:center;color:#f2e7d2;font-size:12px;letter-spacing:.06em}
+    .counter strong{color:var(--gold)}
+    .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+    .door{border:1px solid rgba(216,182,106,.55);border-radius:13px;min-height:116px;background:linear-gradient(145deg,#a5323b,#79232d);color:#fff7e8;position:relative;overflow:hidden;cursor:pointer;box-shadow:0 7px 18px #06170f55;transition:transform .18s,filter .18s;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
+    .door:nth-child(3n+2){background:linear-gradient(145deg,#2c6949,#17412f)}
+    .door:nth-child(4n){background:linear-gradient(145deg,#b28a43,#80602e)}
+    .door:hover:not(:disabled){transform:translateY(-4px);filter:brightness(1.09)}
+    .door:disabled{cursor:not-allowed;filter:saturate(.55);opacity:.72}
+    .door .num{font-family:"Playfair Display",serif;font-size:36px;line-height:1;color:#fff4d9;text-shadow:0 2px 5px #0004}
+    .door .small{font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-top:8px;color:#f5e6c6}
+    .door .lock{position:absolute;right:9px;top:8px;font-size:12px;opacity:.9}
+    .door:after{content:"✦";position:absolute;left:9px;bottom:6px;color:#f3d993;opacity:.6;font-size:13px}
+    .door.opened{outline:2px solid var(--gold);outline-offset:-5px}
+    .note{text-align:center;color:#d9d1c1;font-size:11px;line-height:1.6;margin:19px auto 0;max-width:540px}
+    footer{text-align:center;color:#d9d1c1;font-size:11px;margin-top:30px}
+    .heart{color:#e6b6a2}
+    .modal{position:fixed;inset:0;background:#07170fe8;display:none;align-items:center;justify-content:center;padding:18px;z-index:5;backdrop-filter:blur(7px)}
+    .modal.show{display:flex}
+    .panel{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--cream);border:1px solid var(--gold);border-radius:19px;padding:24px;position:relative;box-shadow:0 20px 70px #0008}
+    .close{position:absolute;right:13px;top:10px;border:0;background:transparent;font-size:25px;color:#665d50;cursor:pointer}
+    .daytag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:700}
+    .panel h2{font-family:"Playfair Display",serif;font-size:32px;color:var(--green);margin:8px 34px 14px 0}
+    .message{white-space:pre-wrap;line-height:1.75;font-size:15px;color:#494338}
+    .media{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:12px;margin:15px 0;background:#e8dfd0}
+    .media.audio{width:100%;max-height:none}
+    .linkbtn,.copybtn{display:inline-block;margin-top:15px;background:var(--green);color:white;text-decoration:none;padding:11px 16px;border-radius:999px;font-size:13px;border:0;cursor:pointer}
+    .voucher{margin-top:17px;padding:18px;border:1px dashed var(--red);border-radius:13px;background:#fffaf0;text-align:center;color:var(--red);font-family:"Playfair Display",serif;font-size:21px}
+    .hint{font-size:11px;color:var(--muted);margin-top:15px}
+    @media(max-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.door{min-height:96px}.door .num{font-size:31px}}
+    @media(max-width:390px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.door{min-height:100px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">Una pequeña Navidad para nosotros</div>
+      <h1>25 días contigo</h1>
+      <p class="subtitle">Cada día guarda un recuerdo, una sorpresa o algo que quería decirte.<br>Abre una ventanita al día. ❤️</p>
+      <div class="rule"></div>
+    </header>
+    <p class="counter" id="counter">Preparando la magia…</p>
+    <section class="grid" id="calendar" aria-label="Calendario de Adviento"></section>
+    <p class="note">Las ventanitas se desbloquean cada día a partir de medianoche.<br>Guarda esta página en tu pantalla de inicio para tenerla siempre cerca.</p>
+    <footer>Hecho con <span class="heart">♥</span> para ti · Navidad 2026</footer>
+  </main>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <article class="panel">
+      <button class="close" id="close" aria-label="Cerrar">×</button>
+      <div class="daytag" id="daytag"></div>
+      <h2 id="modalTitle"></h2>
+      <div id="bodyContent"></div>
+    </article>
+  </div>
+  <script src="content.js"></script>
+  <script>
+    const YEAR = 2026;
+    const calendar = document.getElementById('calendar');
+    const counter = document.getElementById('counter');
+    const modal = document.getElementById('modal');
+    const opened = new Set();
+
+    function localToday(){
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+    function isUnlocked(day){
+      const today = localToday();
+      const unlockDate = new Date(YEAR, 11, day);
+      return today >= unlockDate;
+    }
+    function unlockedCount(){
+      return Math.max(0, Math.min(25, localToday() >= new Date(YEAR,11,1)
+        ? (localToday() > new Date(YEAR,11,25) ? 25 : localToday().getDate()) : 0));
+    }
+    function render(){
+      calendar.innerHTML = '';
+      const count = unlockedCount();
+      counter.innerHTML = `<strong>${count} de 25</strong> sorpresas desbloqueadas`;
+      for(let day=1;day<=25;day++){
+        const unlocked = isUnlocked(day);
+        const item = window.adventContent[day-1];
+        const btn = document.createElement('button');
+        btn.className = 'door' + (opened.has(day) ? ' opened' : '');
+        btn.disabled = !unlocked;
+        btn.setAttribute('aria-label', unlocked ? `Abrir día ${day}` : `Día ${day}, todavía cerrado`);
+        btn.innerHTML = `<span class="lock">${unlocked ? (opened.has(day) ? '♥' : '✦') : '🔒'}</span><span class="num">${String(day).padStart(2,'0')}</span><span class="small">${unlocked ? 'Abrir sorpresa' : 'Próximamente'}</span>`;
+        btn.addEventListener('click',()=>openDay(day,item));
+        calendar.appendChild(btn);
+      }
+    }
+    function openDay(day,item){
+      if(!isUnlocked(day)) return;
+      opened.add(day); render();
+      document.getElementById('daytag').textContent = `Diciembre ${day} · Día ${day}`;
+      document.getElementById('modalTitle').textContent = item.title || 'Una sorpresa para ti';
+      const body = document.getElementById('bodyContent');
+      body.innerHTML = '';
+      if(item.text){
+        const p=document.createElement('p'); p.className='message'; p.textContent=item.text; body.appendChild(p);
+      }
+      if(item.type==='image' && item.src){ const el=document.createElement('img'); el.className='media'; el.src=item.src; el.alt=item.alt||'Un recuerdo nuestro'; body.appendChild(el); }
+      if(item.type==='video' && item.src){ const el=document.createElement('video'); el.className='media'; el.src=item.src; el.controls=true; el.playsInline=true; body.appendChild(el); }
+      if(item.type==='audio' && item.src){ const el=document.createElement('audio'); el.className='media audio'; el.src=item.src; el.controls=true; body.appendChild(el); }
+      if(item.type==='link' && item.url){ const a=document.createElement('a'); a.className='linkbtn'; a.href=item.url; a.target='_blank'; a.rel='noopener'; a.textContent=item.button||'Abrir nuestra canción'; body.appendChild(a); }
+      if(item.type==='voucher' && item.voucher){ const v=document.createElement('div'); v.className='voucher'; v.textContent='✧ '+item.voucher+' ✧'; body.appendChild(v); }
+      if(item.type==='text' && !item.text){ const p=document.createElement('p'); p.className='message'; p.textContent='Esta sorpresa está esperando a que la personalices en content.js.'; body.appendChild(p); }
+      if(item.extraUrl){const a=document.createElement('a');a.className='linkbtn';a.href=item.extraUrl;a.target='_blank';a.rel='noopener';a.textContent=item.extraLabel||'Ver sorpresa';body.appendChild(a)}
+      const hint=document.createElement('p');hint.className='hint';hint.textContent='Una sorpresa de las 25 que quería compartir contigo.';body.appendChild(hint);
+      modal.classList.add('show');
+    }
+    function closeModal(){modal.classList.remove('show');}
+    document.getElementById('close').addEventListener('click',closeModal);
+    modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+CALENDARIO DE ADVIENTO · 25 DÍAS CONTIGO
+
+CONTENIDO
+- index.html: diseño y funcionamiento del calendario.
+- content.js: textos y configuración de cada día.
+- assets/: carpeta para tus fotos, vídeos y audios.
+
+PERSONALIZAR
+1. Abre content.js con un editor de texto.
+2. Cambia títulos y textos.
+3. Copia tus archivos dentro de assets/.
+4. Cambia los nombres de src para que coincidan exactamente con tus archivos.
+   Ejemplo: src:"assets/foto-01.jpg"
+5. Para canciones, pega el enlace real de Spotify o YouTube en url.
+6. Guarda los cambios.
+
+FORMATOS RECOMENDADOS
+- Fotos: JPG o PNG.
+- Vídeos: MP4 (mejor comprimidos y cortos).
+- Audios: MP3 o M4A (si el navegador lo reproduce).
+
+FECHA
+El calendario está preparado para diciembre de 2026. Las puertas se abren según la fecha local del dispositivo. Puedes cambiar YEAR = 2026 en index.html si lo reutilizas otro año.
+
+IMPORTANTE SOBRE PRIVACIDAD
+GitHub Pages publica la web en Internet. Con GitHub Free, el repositorio debe ser público y el sitio publicado es accesible públicamente. No subas fotos, vídeos o audios íntimos ni nada que no quieras que pueda ver otra persona. El enlace no funciona como contraseña ni como acceso privado.
+
+PUBLICAR GRATIS CON GITHUB PAGES
+1. Crea una cuenta gratis en https://github.com si no tienes.
+2. Pulsa el + de arriba a la derecha y elige New repository.
+3. Nombre: calendario-adviento (puede ser otro). Visibilidad: Public. Crea el repositorio.
+4. En el repositorio, pulsa Add file > Upload files.
+5. Descomprime este ZIP y sube index.html, content.js y la carpeta assets (no subas el ZIP dentro del repositorio).
+6. Pulsa Commit changes.
+7. Entra en Settings > Pages.
+8. En Build and deployment, elige Deploy from a branch.
+9. En Branch selecciona main y /(root), y pulsa Save.
+10. Espera a que aparezca el enlace en Settings > Pages. Puede tardar unos minutos.
+11. Abre el enlace en el móvil para probarlo y envíaselo por WhatsApp.
+
+AÑADIR A LA PANTALLA DE INICIO EN IPHONE
+1. Abre el enlace en Safari.
+2. Pulsa Compartir.
+3. Elige Añadir a pantalla de inicio.
+4. Pulsa Añadir.
+
+PRUEBA
+Para comprobarlo antes del 1 de diciembre, puedes cambiar temporalmente la fecha del dispositivo o, más sencillo, cambiar YEAR y la lógica de isUnlocked en index.html para pruebas. Acuérdate de dejar YEAR = 2026 y la lógica original antes de publicar.

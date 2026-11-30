@@ -1,0 +1,38 @@
+/*
+  PERSONALIZA AQUÍ LAS 25 SORPRESAS.
+  Tipos disponibles:
+  - text: solo texto/carta (usa title y text)
+  - image: foto (usa src: "assets/foto-01.jpg", title, text)
+  - video: vídeo (usa src: "assets/video-01.mp4", title, text)
+  - audio: nota de voz (usa src: "assets/audio-01.mp3", title, text)
+  - link: canción/enlace (usa url, button, title, text)
+  - voucher: vale/plan (usa voucher, title, text)
+  Sube los archivos a la carpeta assets y escribe aquí el mismo nombre.
+*/
+window.adventContent = [
+  {type:"image", title:"Un comienzo bonito", src:"assets/foto-01.jpg", text:"Cambia este texto por lo que recuerdes de esta foto."},
+  {type:"text", title:"Una cosa que adoro de ti", text:"Escribe aquí tu carta. Cuéntale algo que te encante de ella."},
+  {type:"link", title:"Nuestra canción", url:"https://open.spotify.com/", button:"Escuchar nuestra canción", text:"Pon aquí vuestra canción y cuéntale por qué la has elegido."},
+  {type:"video", title:"Un recuerdo en movimiento", src:"assets/video-01.mp4", text:"Un vídeo vuestro o un pequeño saludo grabado por ti."},
+  {type:"voucher", title:"Un vale para ti", voucher:"Una cita organizada por mí", text:"Este vale se puede canjear cuando ella quiera."},
+  {type:"image", title:"Ese día", src:"assets/foto-02.jpg", text:"Un recuerdo que siempre te hace sonreír."},
+  {type:"audio", title:"Quería que escucharas esto", src:"assets/audio-01.mp3", text:"Graba una nota de voz para ella."},
+  {type:"text", title:"Mi lista de 5 cosas", text:"1. Tu sonrisa\n2. Tu forma de ser\n3. Cómo me haces reír\n4. Nuestros momentos\n5. Todo lo que nos queda por vivir."},
+  {type:"image", title:"Un instante nuestro", src:"assets/foto-03.jpg", text:"Añade aquí otra foto especial."},
+  {type:"voucher", title:"Hoy eliges tú", voucher:"Una tarde haciendo tu plan favorito", text:"Sin prisas y sin mirar el reloj."},
+  {type:"text", title:"Una promesa pequeña", text:"Escribe una promesa bonita y realista para vuestra relación."},
+  {type:"link", title:"Una canción que me recuerda a ti", url:"https://www.youtube.com/", button:"Darle al play", text:"Añade el enlace de YouTube o Spotify."},
+  {type:"video", title:"Un mensaje solo para ti", src:"assets/video-02.mp4", text:"Puedes grabar un vídeo corto hablando a cámara."},
+  {type:"image", title:"Nuestro carrete", src:"assets/foto-04.jpg", text:"Una foto espontánea siempre gana."},
+  {type:"voucher", title:"Vale por muchos abrazos", voucher:"Abrazos ilimitados, sin fecha de caducidad", text:"Las condiciones son bastante flexibles."},
+  {type:"text", title:"Lo que quiero vivir contigo", text:"Escribe tres planes o experiencias que te gustaría compartir con ella."},
+  {type:"audio", title:"Un audio sorpresa", src:"assets/audio-02.mp3", text:"Otra nota de voz, quizá contando un recuerdo gracioso."},
+  {type:"image", title:"Mi foto favorita", src:"assets/foto-05.jpg", text:"Pon aquí una de tus fotos favoritas de los dos."},
+  {type:"link", title:"La banda sonora de nosotros", url:"https://open.spotify.com/", button:"Escuchar", text:"Una playlist que os represente."},
+  {type:"text", title:"Gracias por…", text:"Termina esta frase con algo sincero y personal."},
+  {type:"voucher", title:"Una cita sorpresa", voucher:"Una cita sorpresa preparada por mí", text:"Tú solo tienes que venir."},
+  {type:"image", title:"Un recuerdo que guardo", src:"assets/foto-06.jpg", text:"Añade una foto y explica por qué significa tanto."},
+  {type:"text", title:"Si pudiera repetir un día…", text:"Cuéntale qué día repetirías con ella y por qué."},
+  {type:"video", title:"Antes de Navidad", src:"assets/video-03.mp4", text:"Un último vídeo para cerrar la cuenta atrás."},
+  {type:"text", title:"Feliz Navidad, mi amor ❤️", text:"Escribe aquí tu carta final. Dale las gracias por estos momentos y dile lo que deseas para todo lo que viene. Feliz Navidad."}
+];
