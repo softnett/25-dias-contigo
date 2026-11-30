@@ -119,7 +119,11 @@
       return Date.UTC(YEAR, 11, day) - 60 * 60 * 1000;
     }
 
-    function isUnlocked(day, now = Date.now()) {
+  const PREVIEW = new URLSearchParams(location.search).get('preview') === '1';
+
+function isUnlocked(day, now = Date.now()) {
+  return PREVIEW || now >= unlockTime(day);
+}
       return now >= unlockTime(day);
     }
 
