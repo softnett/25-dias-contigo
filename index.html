@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es">
 <head>
@@ -20,8 +21,13 @@
     h1{font-family:"Playfair Display",serif;font-size:clamp(38px,8vw,68px);line-height:1.04;margin:13px 0 10px;font-weight:600}
     .subtitle{color:#eadfca;font-size:14px;line-height:1.6;margin:0 auto;max-width:480px}
     .rule{height:1px;width:95px;background:var(--gold);margin:22px auto 0;opacity:.8}
-    .counter{margin:0 auto 18px;text-align:center;color:#f2e7d2;font-size:12px;letter-spacing:.06em}
+    .counter{margin:0 auto 12px;text-align:center;color:#f2e7d2;font-size:12px;letter-spacing:.06em}
     .counter strong{color:var(--gold)}
+    .timer-title{text-align:center;color:#eadfca;font-size:12px;margin:0 0 11px}
+    .timer{display:flex;justify-content:center;gap:9px;margin:0 auto 25px;color:#fff4d9}
+    .timer-unit{background:#ffffff12;border:1px solid #d8b66a88;border-radius:12px;padding:10px 12px;min-width:65px;text-align:center}
+    .timer-number{display:block;font-family:"Playfair Display",serif;font-size:26px;font-variant-numeric:tabular-nums}
+    .timer-label{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#d8b66a}
     .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
     .door{border:1px solid rgba(216,182,106,.55);border-radius:13px;min-height:116px;background:linear-gradient(145deg,#a5323b,#79232d);color:#fff7e8;position:relative;overflow:hidden;cursor:pointer;box-shadow:0 7px 18px #06170f55;transition:transform .18s,filter .18s;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
     .door:nth-child(3n+2){background:linear-gradient(145deg,#2c6949,#17412f)}
@@ -49,7 +55,7 @@
     .voucher{margin-top:17px;padding:18px;border:1px dashed var(--red);border-radius:13px;background:#fffaf0;text-align:center;color:var(--red);font-family:"Playfair Display",serif;font-size:21px}
     .hint{font-size:11px;color:var(--muted);margin-top:15px}
     @media(max-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.door{min-height:96px}.door .num{font-size:31px}}
-    @media(max-width:390px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.door{min-height:100px}}
+    @media(max-width:390px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.door{min-height:100px}.timer{gap:6px}.timer-unit{min-width:0;padding:9px 8px;flex:1}.timer-number{font-size:23px}.timer-label{font-size:8px}}
     @media(prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
 </head>
@@ -61,11 +67,21 @@
       <p class="subtitle">Cada día guarda un recuerdo, una sorpresa o algo que quería decirte.<br>Abre una ventanita al día. ❤️</p>
       <div class="rule"></div>
     </header>
+
     <p class="counter" id="counter">Preparando la magia…</p>
+    <p class="timer-title" id="timerTitle">La próxima sorpresa se abre en:</p>
+    <div class="timer" id="timer">
+      <div class="timer-unit"><span class="timer-number" id="daysLeft">00</span><span class="timer-label">Días</span></div>
+      <div class="timer-unit"><span class="timer-number" id="hoursLeft">00</span><span class="timer-label">Horas</span></div>
+      <div class="timer-unit"><span class="timer-number" id="minutesLeft">00</span><span class="timer-label">Minutos</span></div>
+      <div class="timer-unit"><span class="timer-number" id="secondsLeft">00</span><span class="timer-label">Segundos</span></div>
+    </div>
+
     <section class="grid" id="calendar" aria-label="Calendario de Adviento"></section>
-    <p class="note">Las ventanitas se desbloquean cada día a partir de medianoche.<br>Guarda esta página en tu pantalla de inicio para tenerla siempre cerca.</p>
+    <p class="note">Las ventanitas se desbloquean cada día a partir de medianoche.<br>Las sorpresas desbloqueadas estarán siempre disponibles.<br>Guarda esta página en tu pantalla de inicio para tenerla siempre cerca.</p>
     <footer>Hecho con <span class="heart">♥</span> para ti · Navidad 2026</footer>
   </main>
+
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <article class="panel">
       <button class="close" id="close" aria-label="Cerrar">×</button>
@@ -74,68 +90,186 @@
       <div id="bodyContent"></div>
     </article>
   </div>
+
   <script src="content.js"></script>
   <script>
     const YEAR = 2026;
+    const TIME_ZONE = 'Europe/Madrid';
     const calendar = document.getElementById('calendar');
     const counter = document.getElementById('counter');
     const modal = document.getElementById('modal');
     const opened = new Set();
 
-    function localToday(){
-      const now = new Date();
-      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    function madridParts(date = new Date()) {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: TIME_ZONE,
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric'
+      }).formatToParts(date);
+      const result = {};
+      parts.forEach(part => {
+        if (part.type !== 'literal') result[part.type] = Number(part.value);
+      });
+      return result;
     }
-    function isUnlocked(day){
-      const today = localToday();
-      const unlockDate = new Date(YEAR, 11, day);
-      return today >= unlockDate;
+
+    // En diciembre, Madrid usa UTC+1: medianoche local equivale a las 23:00 UTC.
+    function unlockTime(day) {
+      return Date.UTC(YEAR, 11, day) - 60 * 60 * 1000;
     }
-    function unlockedCount(){
-      return Math.max(0, Math.min(25, localToday() >= new Date(YEAR,11,1)
-        ? (localToday() > new Date(YEAR,11,25) ? 25 : localToday().getDate()) : 0));
+
+    function isUnlocked(day, now = Date.now()) {
+      return now >= unlockTime(day);
     }
-    function render(){
+
+    function unlockedCount(now = Date.now()) {
+      let count = 0;
+      for (let day = 1; day <= 25; day++) {
+        if (isUnlocked(day, now)) count++;
+      }
+      return count;
+    }
+
+    function render() {
       calendar.innerHTML = '';
       const count = unlockedCount();
       counter.innerHTML = `<strong>${count} de 25</strong> sorpresas desbloqueadas`;
-      for(let day=1;day<=25;day++){
+
+      for (let day = 1; day <= 25; day++) {
         const unlocked = isUnlocked(day);
-        const item = window.adventContent[day-1];
+        const item = window.adventContent[day - 1];
         const btn = document.createElement('button');
         btn.className = 'door' + (opened.has(day) ? ' opened' : '');
         btn.disabled = !unlocked;
         btn.setAttribute('aria-label', unlocked ? `Abrir día ${day}` : `Día ${day}, todavía cerrado`);
         btn.innerHTML = `<span class="lock">${unlocked ? (opened.has(day) ? '♥' : '✦') : '🔒'}</span><span class="num">${String(day).padStart(2,'0')}</span><span class="small">${unlocked ? 'Abrir sorpresa' : 'Próximamente'}</span>`;
-        btn.addEventListener('click',()=>openDay(day,item));
+        btn.addEventListener('click', () => openDay(day, item));
         calendar.appendChild(btn);
       }
     }
-    function openDay(day,item){
-      if(!isUnlocked(day)) return;
-      opened.add(day); render();
+
+    function updateTimer() {
+      const now = Date.now();
+      let nextDay = 1;
+
+      while (nextDay <= 25 && isUnlocked(nextDay, now)) {
+        nextDay++;
+      }
+
+      if (nextDay > 25) {
+        document.getElementById('timerTitle').textContent = '¡Todas las sorpresas están desbloqueadas! ❤️';
+        document.getElementById('timer').style.display = 'none';
+        return;
+      }
+
+      document.getElementById('timer').style.display = 'flex';
+      document.getElementById('timerTitle').textContent = `La sorpresa del día ${nextDay} se abre en:`;
+
+      const remaining = Math.max(0, unlockTime(nextDay) - now);
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+
+      document.getElementById('daysLeft').textContent = String(days).padStart(2, '0');
+      document.getElementById('hoursLeft').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutesLeft').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('secondsLeft').textContent = String(seconds).padStart(2, '0');
+    }
+
+    function openDay(day, item) {
+      if (!isUnlocked(day)) return;
+      opened.add(day);
+      render();
       document.getElementById('daytag').textContent = `Diciembre ${day} · Día ${day}`;
       document.getElementById('modalTitle').textContent = item.title || 'Una sorpresa para ti';
       const body = document.getElementById('bodyContent');
       body.innerHTML = '';
-      if(item.text){
-        const p=document.createElement('p'); p.className='message'; p.textContent=item.text; body.appendChild(p);
+
+      if (item.text) {
+        const p = document.createElement('p');
+        p.className = 'message';
+        p.textContent = item.text;
+        body.appendChild(p);
       }
-      if(item.type==='image' && item.src){ const el=document.createElement('img'); el.className='media'; el.src=item.src; el.alt=item.alt||'Un recuerdo nuestro'; body.appendChild(el); }
-      if(item.type==='video' && item.src){ const el=document.createElement('video'); el.className='media'; el.src=item.src; el.controls=true; el.playsInline=true; body.appendChild(el); }
-      if(item.type==='audio' && item.src){ const el=document.createElement('audio'); el.className='media audio'; el.src=item.src; el.controls=true; body.appendChild(el); }
-      if(item.type==='link' && item.url){ const a=document.createElement('a'); a.className='linkbtn'; a.href=item.url; a.target='_blank'; a.rel='noopener'; a.textContent=item.button||'Abrir nuestra canción'; body.appendChild(a); }
-      if(item.type==='voucher' && item.voucher){ const v=document.createElement('div'); v.className='voucher'; v.textContent='✧ '+item.voucher+' ✧'; body.appendChild(v); }
-      if(item.type==='text' && !item.text){ const p=document.createElement('p'); p.className='message'; p.textContent='Esta sorpresa está esperando a que la personalices en content.js.'; body.appendChild(p); }
-      if(item.extraUrl){const a=document.createElement('a');a.className='linkbtn';a.href=item.extraUrl;a.target='_blank';a.rel='noopener';a.textContent=item.extraLabel||'Ver sorpresa';body.appendChild(a)}
-      const hint=document.createElement('p');hint.className='hint';hint.textContent='Una sorpresa de las 25 que quería compartir contigo.';body.appendChild(hint);
+      if (item.type === 'image' && item.src) {
+        const el = document.createElement('img');
+        el.className = 'media';
+        el.src = item.src;
+        el.alt = item.alt || 'Un recuerdo nuestro';
+        body.appendChild(el);
+      }
+      if (item.type === 'video' && item.src) {
+        const el = document.createElement('video');
+        el.className = 'media';
+        el.src = item.src;
+        el.controls = true;
+        el.playsInline = true;
+        body.appendChild(el);
+      }
+      if (item.type === 'audio' && item.src) {
+        const el = document.createElement('audio');
+        el.className = 'media audio';
+        el.src = item.src;
+        el.controls = true;
+        body.appendChild(el);
+      }
+      if (item.type === 'link' && item.url) {
+        const a = document.createElement('a');
+        a.className = 'linkbtn';
+        a.href = item.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = item.button || 'Abrir nuestra canción';
+        body.appendChild(a);
+      }
+      if (item.type === 'voucher' && item.voucher) {
+        const v = document.createElement('div');
+        v.className = 'voucher';
+        v.textContent = '✧ ' + item.voucher + ' ✧';
+        body.appendChild(v);
+      }
+      if (item.type === 'text' && !item.text) {
+        const p = document.createElement('p');
+        p.className = 'message';
+        p.textContent = 'Esta sorpresa está esperando a que la personalices en content.js.';
+        body.appendChild(p);
+      }
+      if (item.extraUrl) {
+        const a = document.createElement('a');
+        a.className = 'linkbtn';
+        a.href = item.extraUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = item.extraLabel || 'Ver sorpresa';
+        body.appendChild(a);
+      }
+      const hint = document.createElement('p');
+      hint.className = 'hint';
+      hint.textContent = 'Una sorpresa de las 25 que quería compartir contigo.';
+      body.appendChild(hint);
       modal.classList.add('show');
     }
-    function closeModal(){modal.classList.remove('show');}
-    document.getElementById('close').addEventListener('click',closeModal);
-    modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+    function closeModal() {
+      modal.classList.remove('show');
+    }
+
+    document.getElementById('close').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
     render();
+    updateTimer();
+    setInterval(() => {
+      updateTimer();
+      render();
+    }, 1000);
   </script>
 </body>
 </html>
