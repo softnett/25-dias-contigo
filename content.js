@@ -11,7 +11,7 @@
 */
 window.adventContent = [
 {type:"image", title:"primera fotito en mursia", src:"assets/dia1.PNG", text:"no te lo dije pero me parecio super mono que te pusieras mi inicial, son pequeñas cosas que vas haciendo que hacen que cada dia te quiera mas."},
-  {type:"text", title:"Una de muchas cosas que adoro de ti", text:"Adoro lo intensita que eres, aunque digas que me odias a muerte, no te haces una idea la paz que me da darte un abrazo, solo uno, me he encariñao bastante pero se que contigo vale todo la pena. Cuéntale algo que te encante de ella."},
+  {type:"text", title:"Una de muchas cosas que adoro de ti", text:"Adoro lo intensita que eres, aunque digas que me odias a muerte, no te haces una idea la paz que me da darte un abrazo, solo uno, me he encariñao bastante pero se que contigo vale todo la pena."},
   {type:"link", title:"Nuestra canción", url:"https://open.spotify.com/", button:"Escuchar nuestra canción", text:"Pon aquí vuestra canción y cuéntale por qué la has elegido."},
   {type:"video", title:"Un recuerdo en movimiento", src:"assets/video-01.mp4", text:"Un vídeo vuestro o un pequeño saludo grabado por ti."},
   {type:"voucher", title:"Un vale para ti", voucher:"Una cita organizada por mí", text:"Este vale se puede canjear cuando ella quiera."},
