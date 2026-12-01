@@ -144,6 +144,17 @@
       if (item.type === 'video' && item.src) { const el = document.createElement('video'); el.className = 'media'; el.src = item.src; el.controls = true; el.playsInline = true; body.appendChild(el); }
       if (item.type === 'audio' && item.src) { const el = document.createElement('audio'); el.className = 'media audio'; el.src = item.src; el.controls = true; body.appendChild(el); }
       if (item.type === 'link' && item.url) { const a = document.createElement('a'); a.className = 'linkbtn'; a.href = item.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = item.button || 'Abrir enlace'; body.appendChild(a); }
+      if (item.type === 'spotify' && item.src) {
+  const frame = document.createElement('iframe');
+  frame.src = item.src;
+  frame.width = '100%';
+  frame.height = '152';
+  frame.style.borderRadius = '12px';
+  frame.style.border = 'none';
+  frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+  frame.loading = 'lazy';
+  body.appendChild(frame);
+}
       if (item.type === 'voucher' && item.voucher) { const v = document.createElement('div'); v.className = 'voucher'; v.textContent = '✧ ' + item.voucher + ' ✧'; body.appendChild(v); }
       if (item.extraUrl) { const a = document.createElement('a'); a.className = 'linkbtn'; a.href = item.extraUrl; a.target = '_blank'; a.rel = 'noopener'; a.textContent = item.extraLabel || 'Ver sorpresa'; body.appendChild(a); }
       const hint = document.createElement('p'); hint.className = 'hint'; hint.textContent = 'Una sorpresa de las 25 que quería compartir contigo.'; body.appendChild(hint);
