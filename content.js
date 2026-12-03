@@ -18,7 +18,7 @@ window.adventContent = [
   src:"https://open.spotify.com/embed/track/2x59pa3xDf8hHZ4N3f5fGQ",
   text:"te amu lesbiana."
 },
- {type:"text", title:"Quiero que vivamos muchas cosas juntos ❤️", text:"No tenemos tantos recuerdos todavía, pero me encanta estar creando nuevos contigo. Me gusta compartir contigo hasta los días más normales hasta tirados en un parque sn hacer nah, porque contigo siempre tienen algo especial. Y espero que nos queden muchísimos momentos por vivir, grabar y recordar, te amo mi lesbiana ❤️"},
+ {type:"text", title:"Quiero que vivamos muchas cosas juntos ❤️", text:"No tenemos tantos recuerdos todavía, pero me encanta estar creando nuevos contigo. Me gusta compartir contigo hasta los días más normales hasta tirados en un parque sn hacer nah, porque contigo siempre tienen algo especial. Y espero que nos queden muchísimos momentos por vivir, grabar y recordar, te amo mi lesbiana ❤️, btw podria haber puesto un video pero mas adelante jeje"},
   {type:"voucher", title:"Un vale para ti", voucher:"Una cita organizada por mí", text:"Este vale se puede canjear cuando ella quiera."},
   {type:"image", title:"Ese día", src:"assets/foto-02.jpg", text:"Un recuerdo que siempre te hace sonreír."},
   {type:"audio", title:"Quería que escucharas esto", src:"assets/audio-01.mp3", text:"Graba una nota de voz para ella."},
