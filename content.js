@@ -20,7 +20,7 @@ window.adventContent = [
 },
  {type:"text", title:"Quiero que vivamos muchas cosas juntos ❤️", text:"No tenemos tantos recuerdos todavía, pero me encanta estar creando nuevos contigo. Me gusta compartir contigo hasta los días más normales hasta tirados en un parque sn hacer nah, porque contigo siempre tienen algo especial. Y espero que nos queden muchísimos momentos por vivir, grabar y recordar, te amo mi lesbiana ❤️, btw podria haber puesto un video pero mas adelante jejeje"},
   {type:"voucher", title:"Un vale paraaa...", voucher:"hacer juntos gritamusi y ver la peli que tu quieras (hasta la que me djiste esa de romance rara)", text:"Este vale se puede canjear cuando quieras."},
-  {type:"image", title:"fotico en mursia 2", src:"assets/foto-02.jpg", text:"Quiza no fue el mejor dia de todos, pero sean buenos o malos dias, prefiero pasarlos contigo porque se que seran mejores que sin ti, porque simplemente con sacarte una sonrisa ya soy feliz."},
+  {type:"image", title:"fotico en mursia 2", src:"assets/IMG_0928.jpg", text:"Quiza no fue el mejor dia de todos, pero sean buenos o malos dias, prefiero pasarlos contigo porque se que seran mejores que sin ti, porque simplemente con sacarte una sonrisa ya soy feliz."},
   {type:"audio", title:"Quería que escucharas esto", src:"assets/audio-01.mp3", text:"Graba una nota de voz para ella."},
   {type:"text", title:"Mi lista de 5 cosas", text:"1. Tu sonrisa\n2. Tu forma de ser\n3. Cómo me haces reír\n4. Nuestros momentos\n5. Todo lo que nos queda por vivir."},
   {type:"image", title:"Un instante nuestro", src:"assets/foto-03.jpg", text:"Añade aquí otra foto especial."},
