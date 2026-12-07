@@ -22,7 +22,7 @@ window.adventContent = [
   {type:"voucher", title:"Un vale paraaa...", voucher:"hacer juntos gritamusi y ver la peli que tu quieras (hasta la que me djiste esa de romance rara)", text:"Este vale se puede canjear cuando quieras."},
   {type:"image", title:"fotico en mursia 2", src:"assets/IMG_0928.jpg", text:"Quiza no fue el mejor dia de todos, pero sean buenos o malos dias, prefiero pasarlos contigo porque se que seran mejores que sin ti, porque simplemente con sacarte una sonrisa ya soy feliz."},
   {type:"audio", title:"Quería que escucharas esto jeje", src:"assets/audio-01.mp3", text:"que verguenza lol."},
-  {type:"text", title:"Mi lista de 5 cosas", text:"1. Tu sonrisa\n2. Tu forma de ser\n3. Cómo me haces reír\n4. Nuestros momentos\n5. Todo lo que nos queda por vivir."},
+  {type:"text", title:"5 cosas (que son mas) que adoro de ti", text:"1. la sonrisita que te sale\n2. Tu manera de ser tan maja y aveces un demonio (te amo no me pegues)\n3. Cómo me haces reír hasta cuando estoy emo\n4. Pasar tiempo a tu ladohaciendo lo que sea\n5. lo perfecta que eres, me hace super feliz tener una novia tan maja lista y preciosa como tu."},
   {type:"image", title:"Un instante nuestro", src:"assets/foto-03.jpg", text:"Añade aquí otra foto especial."},
   {type:"voucher", title:"Hoy eliges tú", voucher:"Una tarde haciendo tu plan favorito", text:"Sin prisas y sin mirar el reloj."},
   {type:"text", title:"Una promesa pequeña", text:"Escribe una promesa bonita y realista para vuestra relación."},
