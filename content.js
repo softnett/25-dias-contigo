@@ -23,7 +23,7 @@ window.adventContent = [
   {type:"image", title:"fotico en mursia 2", src:"assets/IMG_0928.jpg", text:"Quiza no fue el mejor dia de todos, pero sean buenos o malos dias, prefiero pasarlos contigo porque se que seran mejores que sin ti, porque simplemente con sacarte una sonrisa ya soy feliz."},
   {type:"audio", title:"Quería que escucharas esto jeje", src:"assets/audio-01.mp3", text:"que verguenza lol."},
   {type:"text", title:"5 cosas (que son mas) que adoro de ti", text:"1. la sonrisita que te sale\n2. Tu manera de ser tan maja y aveces un demonio (te amo no me pegues)\n3. Cómo me haces reír hasta cuando estoy emo\n4. Pasar tiempo a tu ladohaciendo lo que sea\n5. lo perfecta que eres, me hace super feliz tener una novia tan maja lista y preciosa como tu."},
-  {type:"image", title:"Un instante nuestro", src:"assets/foto-03.jpg", text:"Añade aquí otra foto especial."},
+  {type:"image", title:"ultima foto de tortuga DEP", src:"assets/IMG_1166.jpg", text:"Por lo que sea alomejor no seriamos mu buenos padres pero bueno un capybara se vuelve a comprar jaja."},
   {type:"voucher", title:"Hoy eliges tú", voucher:"Una tarde haciendo tu plan favorito", text:"Sin prisas y sin mirar el reloj."},
   {type:"text", title:"Una promesa pequeña", text:"Escribe una promesa bonita y realista para vuestra relación."},
   {type:"link", title:"Una canción que me recuerda a ti", url:"https://www.youtube.com/", button:"Darle al play", text:"Añade el enlace de YouTube o Spotify."},
