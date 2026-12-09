@@ -26,8 +26,12 @@ window.adventContent = [
   {type:"image", title:"ultima foto de tortuga DEP", src:"assets/IMG_1166.jpg", text:"Por lo que sea alomejor no seriamos mu buenos padres pero bueno un capybara se vuelve a comprar jaja."},
   {type:"voucher", title:"Hoy eliges tú", voucher:"Un dia haciendo todo lo que quieras (cuidado con lo que haces demonio)", text:"Y pago yo jeje."},
   {type:"text", title:"Una promesa", text:"No soy de hacer promesas porque realmente las considero muy importantes, pero tu lo eres tambien, y te puedo prometer que siempre voy a hacer todo lo posible y lo imposible si es posible (jaja me volvia rajoy), para que estemos bien, para que llegemos todo lo lejos juntos que queramos (que yo como no te canses tu no se termina) y por demostrarte lo que te quiero dia a dia."},
-  {type:"link", title:"Una canción que me recuerda a ti", url:"https://www.youtube.com/", button:"Darle al play", text:"Añade el enlace de YouTube o Spotify."},
-  {type:"video", title:"Un mensaje solo para ti", src:"assets/video-02.mp4", text:"Puedes grabar un vídeo corto hablando a cámara."},
+{
+  type:"spotify",
+  title:"me tienes enamorao lesbiana (pero heavy eh) ❤️",
+  src:"https://open.spotify.com/embed/track/2rNs4rKUmWg6nr8I6EjJ5B",
+  text:"Pa que te dedique yo esto me tienes que tener de pillao vamos jajaj."
+},  {type:"video", title:"Un mensaje solo para ti", src:"assets/video-02.mp4", text:"Puedes grabar un vídeo corto hablando a cámara."},
   {type:"image", title:"Nuestro carrete", src:"assets/foto-04.jpg", text:"Una foto espontánea siempre gana."},
   {type:"voucher", title:"Vale por muchos abrazos", voucher:"Abrazos ilimitados, sin fecha de caducidad", text:"Las condiciones son bastante flexibles."},
   {type:"text", title:"Lo que quiero vivir contigo", text:"Escribe tres planes o experiencias que te gustaría compartir con ella."},
