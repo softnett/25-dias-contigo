@@ -25,7 +25,7 @@ window.adventContent = [
   {type:"text", title:"5 cosas (que son mas) que adoro de ti", text:"1. la sonrisita que te sale\n2. Tu manera de ser tan maja y aveces un demonio (te amo no me pegues)\n3. Cómo me haces reír hasta cuando estoy emo\n4. Pasar tiempo a tu ladohaciendo lo que sea\n5. lo perfecta que eres, me hace super feliz tener una novia tan maja lista y preciosa como tu."},
   {type:"image", title:"ultima foto de tortuga DEP", src:"assets/IMG_1166.jpg", text:"Por lo que sea alomejor no seriamos mu buenos padres pero bueno un capybara se vuelve a comprar jaja."},
   {type:"voucher", title:"Hoy eliges tú", voucher:"Un dia haciendo todo lo que quieras (cuidado con lo que haces demonio)", text:"Y pago yo jeje."},
-  {type:"text", title:"Una promesa pequeña", text:"Escribe una promesa bonita y realista para vuestra relación."},
+  {type:"text", title:"Una promesa", text:"No soy de hacer promesas porque realmente las considero muy importantes, pero tu lo eres tambien, y te puedo prometer que siempre voy a hacer todo lo posible y lo imposible si es posible (jaja me volvia rajoy), para que estemos bien, para que llegemos todo lo lejos juntos que queramos (que yo como no te canses tu no se termina) y por demostrarte lo que te quiero dia a dia."},
   {type:"link", title:"Una canción que me recuerda a ti", url:"https://www.youtube.com/", button:"Darle al play", text:"Añade el enlace de YouTube o Spotify."},
   {type:"video", title:"Un mensaje solo para ti", src:"assets/video-02.mp4", text:"Puedes grabar un vídeo corto hablando a cámara."},
   {type:"image", title:"Nuestro carrete", src:"assets/foto-04.jpg", text:"Una foto espontánea siempre gana."},
