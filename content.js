@@ -31,7 +31,13 @@ window.adventContent = [
   title:"me tienes enamorao lesbiana (pero heavy eh) ❤️",
   src:"https://open.spotify.com/embed/track/2rNs4rKUmWg6nr8I6EjJ5B",
   text:"Pa que te dedique yo esto me tienes que tener de pillao vamos jajaj."
-},  {type:"video", title:"Un mensaje solo para ti", src:"assets/video-02.mp4", text:"Puedes grabar un vídeo corto hablando a cámara."},
+
+{
+  type:"text",
+  title:"10 cosas para poder hacer juntos",
+  text:"poner algo."
+},
+
   {type:"image", title:"Nuestro carrete", src:"assets/foto-04.jpg", text:"Una foto espontánea siempre gana."},
   {type:"voucher", title:"Vale por muchos abrazos", voucher:"Abrazos ilimitados, sin fecha de caducidad", text:"Las condiciones son bastante flexibles."},
   {type:"text", title:"Lo que quiero vivir contigo", text:"Escribe tres planes o experiencias que te gustaría compartir con ella."},
