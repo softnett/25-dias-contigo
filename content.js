@@ -37,8 +37,7 @@ window.adventContent = [
   title:"10 cosas para poder hacer juntos",
   text:"pa hacer cuando nos apetezca y o podamos jaja. \n\n1. Ver un atardecer o amancer juntos.\n2. viajar juntos (por ahora como que dificil pero seguro que algo se podra hacer).\n3. Cocinar juntos.\n4. dormir juntos.\n5. tener un album de fotos nuestras y momentos.\n6. ir de fiesta cuando no seas un microbio con DNI.\n7. ir a la playa jeje.\n8. Prepararte una cita sorpresa por la cara (podria ser mañana mismo btw).\n9. tocar la guitarra juntos.\n10. Pasar toda mi vida a tu lado, porque seria lo que mas feliz me haria de todo lo que puedo hacer contigo, y espero tener esa suerte."
 },
-
-  {type:"image", title:"Nuestro carrete", src:"assets/foto-04.jpg", text:"Una foto espontánea siempre gana."},
+{type:"image", title:"Los ojos del amor de mi vida ❤️", src:"assets/ojos-del-amor-de-mi-vida.PNG", text:"te amo"},
   {type:"voucher", title:"Vale por muchos abrazos", voucher:"Abrazos ilimitados, sin fecha de caducidad", text:"Las condiciones son bastante flexibles."},
   {type:"text", title:"Lo que quiero vivir contigo", text:"Escribe tres planes o experiencias que te gustaría compartir con ella."},
   {type:"audio", title:"Un audio sorpresa", src:"assets/audio-02.mp3", text:"Otra nota de voz, quizá contando un recuerdo gracioso."},
