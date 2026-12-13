@@ -31,7 +31,7 @@ window.adventContent = [
   title:"me tienes enamorao lesbiana (pero heavy eh) ❤️",
   src:"https://open.spotify.com/embed/track/2rNs4rKUmWg6nr8I6EjJ5B",
   text:"Pa que te dedique yo esto me tienes que tener de pillao vamos jajaj."
-
+},
 {
   type:"text",
   title:"10 cosas para poder hacer juntos",
