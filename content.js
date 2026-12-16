@@ -40,7 +40,12 @@ window.adventContent = [
 {type:"image", title:"Los ojos del amor de mi vida ❤️", src:"assets/ojos%20del%20amor%20de%20mi%20vida.PNG", text:"te amo"},
   {type:"voucher", title:"Vale por muchos abrazos", voucher:"Abrazos ilimitados, sin fecha de caducidad", text:"Las condiciones son bastante flexibles."},
   {type:"text", title:"pequeño recordatorio", text:"los dias que te sientas con la autoestima baja, recuerda que todos los dias para mi, estes cansada o no, arreglada o no, sin maquillar, yo te veo preciosa, y no porque seas mi novia, porque desde el primer dia que te vi yo ya pense lo mismo que pienso todos los dias, que eres preciosa."},
-  {type:"audio", title:"Un audio sorpresa", src:"assets/audio-02.mp3", text:"Otra nota de voz, quizá contando un recuerdo gracioso."},
+ {
+  type:"spotify",
+  title:"❤️",
+  src:"https://open.spotify.com/embed/track/635oxQ6Vn3ynUUg6EfQKw9",
+  text:"esta me gusta mucho la verdad JAJAJA "
+},
   {type:"image", title:"Mi foto favorita", src:"assets/foto-05.jpg", text:"Pon aquí una de tus fotos favoritas de los dos."},
   {type:"link", title:"La banda sonora de nosotros", url:"https://open.spotify.com/", button:"Escuchar", text:"Una playlist que os represente."},
   {type:"text", title:"Gracias por…", text:"Termina esta frase con algo sincero y personal."},
