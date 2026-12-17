@@ -46,7 +46,7 @@ window.adventContent = [
   src:"https://open.spotify.com/embed/track/635oxQ6Vn3ynUUg6EfQKw9",
   text:"esta me gusta mucho la verdad JAJAJA "
 },
-  {type:"image", title:"Mi foto favorita", src:"assets/foto-05.jpg", text:"Pon aquí una de tus fotos favoritas de los dos."},
+  {type:"image", title:"mensajito", src:"assets/IMG_1058.jpg", text:"se que puede pasar de todo, pero pienso que si tiene que pasar, que sea contigo, tanto los buenos como los malos momentos, si nos hemos elegido por algo sera, y aunque llevemos poco tiempo y no tenga fe un muchas cosas, en lo nuestro si lo tengo porque quiero que sea asi, quiza no lo sientes o lo ves como yo, pero sinceramente nucna habia sentido tanto amor por alguien de esta manera, que ahi donde me ves de risas jurao que me cuesta mirarte a los ojos y no sentir y pensar mil cosas, y no solo por lo que me haces sentir si no porque tambien te quiero hacer la mujer mas feliz, por eso y mas cosas quiero que sea contio y solo contigo ."},
   {type:"link", title:"La banda sonora de nosotros", url:"https://open.spotify.com/", button:"Escuchar", text:"Una playlist que os represente."},
   {type:"text", title:"Gracias por…", text:"Termina esta frase con algo sincero y personal."},
   {type:"voucher", title:"Una cita sorpresa", voucher:"Una cita sorpresa preparada por mí", text:"Tú solo tienes que venir."},
