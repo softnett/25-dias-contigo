@@ -54,7 +54,7 @@ window.adventContent = [
   text:"tea mo much o lesbi ana ❤️"
 },
   {type:"text", title:"Gracias por…", text:"Gracias por ser tu, Gracias por demostrarme cada dia que me quieres (o que me odias), Gracias por haber tenido la tan bonita casualidad de cruzarnos, Gracias por darme la oportunidad de intentarlo contigo (intentarlo y que lo vamos a lograr jeje), Gracias por hacerme feliz todos los dias, hasta los dias que no nos vemos casi, Gracias por cuidarme y preocuparte por mi, y podria tirarme dandote las gracias por tantas cosas que el Don Quijote se quedaria corto, pero eso, que me siento muy agradecido y sobretod afortunado de tener la oportunidad de pasar la vida juntos."},
-  {type:"voucher", title:"Una cita sorpresa", voucher:"Una cita sorpresa preparada por mí", text:"Tú solo tienes que venir."},
+  {type:"voucher", title:"Comidita o postre", voucher:"tu plato favorito", text:"Te praparo tu comida o postre favorito, yo solo o juntos como tu veas jaja."},
   {type:"image", title:"Un recuerdo que guardo", src:"assets/foto-06.jpg", text:"Añade una foto y explica por qué significa tanto."},
   {type:"text", title:"Si pudiera repetir un día…", text:"Cuéntale qué día repetirías con ella y por qué."},
   {type:"video", title:"Antes de Navidad", src:"assets/video-03.mp4", text:"Un último vídeo para cerrar la cuenta atrás."},
